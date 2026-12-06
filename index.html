@@ -1,0 +1,1000 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English First Semester Exam Portal</title>
+<style>
+  :root {
+    --primary: #312e81;
+    --primary-light: #4f46e5;
+    --secondary: #0ea5e9;
+    --bg-gradient: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 50%, #f0f9ff 100%);
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --green: #15803d;
+    --green-bg: #dcfce7;
+    --red: #b91c1c;
+    --red-bg: #fee2e2;
+    --shadow: 0 10px 25px -5px rgba(30, 27, 75, 0.1), 0 8px 10px -6px rgba(30, 27, 75, 0.05);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  }
+
+  body {
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-bottom: 50px;
+    min-height: 100vh;
+  }
+
+  header {
+    background: linear-gradient(120deg, #1e1b4b 0%, #3730a3 55%, #0284c7 100%);
+    color: #fff;
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(30, 27, 75, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid rgba(255,255,255,0.15);
+  }
+
+  header h1 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  header p {
+    font-size: 0.82rem;
+    color: #c7d2fe;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 22px auto;
+    padding: 0 16px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    margin-bottom: 20px;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  @media (min-width: 600px) {
+    .mode-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .mode-btn {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mode-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .mode-btn:hover, .mode-btn:active {
+    border-color: var(--primary-light);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 20px -8px rgba(79, 70, 229, 0.25);
+  }
+
+  .mode-btn:hover::before {
+    opacity: 1;
+  }
+
+  .mode-btn h3 {
+    color: var(--primary);
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .mode-btn p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #e0e7ff, #dbeafe);
+    color: #3730a3;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    width: fit-content;
+    letter-spacing: 0.4px;
+  }
+
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .btn {
+    background: linear-gradient(135deg, var(--primary-light) 0%, #3730a3 100%);
+    color: #fff;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+  }
+
+  .btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .btn-outline {
+    background: #ffffff;
+    color: var(--primary);
+    border: 2px solid #c7d2fe;
+    padding: 8px 16px;
+    font-size: 0.86rem;
+    box-shadow: none;
+  }
+
+  .btn-outline:hover {
+    background: #eef2ff;
+    border-color: var(--primary-light);
+    box-shadow: none;
+  }
+
+  .btn-shuffle-box {
+    background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+    transition: all 0.2s ease;
+  }
+
+  .btn-shuffle-box:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+  }
+
+  .btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--card-bg);
+    padding: 12px 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+
+  .exam-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .top-right-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .progress-pill {
+    background: #e0e7ff;
+    color: #3730a3;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  .q-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-left: 5px solid var(--primary-light);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    transition: border-color 0.2s;
+  }
+
+  .q-card.locked {
+    border-left-color: #64748b;
+  }
+
+  .q-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .q-text {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-main);
+  }
+
+  .lock-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    border: 1px solid #cbd5e1;
+  }
+
+  .opt-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 14px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 9px;
+    cursor: pointer;
+    font-size: 0.93rem;
+    background: #ffffff;
+    transition: all 0.18s ease;
+    user-select: none;
+  }
+
+  .opt-label:last-child {
+    margin-bottom: 0;
+  }
+
+  .opt-label:not(.disabled-opt):hover {
+    background: #f5f3ff;
+    border-color: #a5b4fc;
+  }
+
+  .disabled-opt {
+    cursor: not-allowed;
+    opacity: 0.95;
+  }
+
+  .opt-label input[type="checkbox"] {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-light);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .opt-label input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+  }
+
+  .opt-correct {
+    color: var(--green) !important;
+    background-color: var(--green-bg) !important;
+    border-color: #22c55e !important;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.18);
+  }
+
+  .opt-wrong {
+    color: var(--red) !important;
+    background-color: var(--red-bg) !important;
+    border-color: #ef4444 !important;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.18);
+  }
+
+  .result-box {
+    background: linear-gradient(145deg, #ffffff 0%, #f5f3ff 100%);
+    border: 2px solid var(--primary-light);
+    border-radius: 18px;
+    padding: 28px 20px;
+    text-align: center;
+    margin-top: 24px;
+    box-shadow: 0 15px 30px -10px rgba(79, 70, 229, 0.25);
+    animation: popIn 0.35s ease-out;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.95); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .score-big {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #1e1b4b, #4f46e5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 6px 0;
+  }
+
+  .rating-msg {
+    font-size: 1.3rem;
+    font-weight: 800;
+    padding: 10px 22px;
+    border-radius: 12px;
+    display: inline-block;
+    margin: 10px 0;
+    letter-spacing: 0.3px;
+  }
+
+  .rate-excellent {
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+    color: #14532d;
+    border: 1.5px solid #22c55e;
+  }
+
+  .rate-improve {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: #92400e;
+    border: 1.5px solid #f59e0b;
+  }
+
+  .rate-fail {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #7f1d1d;
+    border: 1.5px solid #ef4444;
+  }
+
+  .history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 0.86rem;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .history-table th, .history-table td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 12px;
+    text-align: left;
+  }
+
+  .history-table th {
+    background: #eef2ff;
+    color: var(--primary);
+    font-weight: 800;
+  }
+
+  .history-table tr:hover td {
+    background: #f8fafc;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>✨ English First Semester Exam Portal</h1>
+  <p>150 Question Bank &bull; Single-Attempt Lock &bull; Live Score Analytics</p>
+</header>
+
+<div class="container">
+
+  <!-- HOME VIEW -->
+  <div id="home-view">
+    <div class="card">
+      <h2 style="font-size:1.2rem; color:var(--primary); margin-bottom:4px;">Choose Your Assessment Mode</h2>
+      <p style="font-size:0.9rem; color:var(--text-muted);">Once you select an option for a question, your choice is locked until submission.</p>
+
+      <div class="mode-grid">
+        <button class="mode-btn" onclick="startShuffledExam()">
+          <div>
+            <span class="badge" style="display:inline-flex; align-items:center; gap:5px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+              RANDOMIZED
+            </span>
+            <h3>Shuffled Mock Exam</h3>
+            <p>50 random questions shuffled dynamically from the complete 150-question bank.</p>
+          </div>
+          <div style="margin-top:14px; font-weight:700; color:var(--primary-light); font-size:0.9rem;">Launch Mock Exam &rarr;</div>
+        </button>
+
+        <button class="mode-btn" onclick="showChapters()">
+          <div>
+            <span class="badge">📚 SEQUENTIAL</span>
+            <h3>Chapter-Wise Practice</h3>
+            <p>All 150 questions divided into 3 structured chapters (50 questions each, unshuffled).</p>
+          </div>
+          <div style="margin-top:14px; font-weight:700; color:var(--primary-light); font-size:0.9rem;">Browse Chapters &rarr;</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- SAVED SCORES HISTORY -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:1.05rem; color:var(--primary);">📊 Saved Submission History</h3>
+        <button class="btn btn-danger" onclick="clearHistory()">Clear History</button>
+      </div>
+      <div id="history-container"></div>
+    </div>
+  </div>
+
+  <!-- CHAPTER SELECTION VIEW -->
+  <div id="chapter-view" class="hidden">
+    <div class="top-bar">
+      <button class="btn btn-outline" onclick="goHome()">&larr; Home</button>
+      <span class="exam-title">Select a Chapter (Unshuffled)</span>
+    </div>
+
+    <div class="chapter-grid">
+      <button class="mode-btn" onclick="startChapter(1)">
+        <span class="badge">QUESTIONS 1 – 50</span>
+        <h3>Chapter 1: Greetings, Small Talk &amp; Interview Etiquette</h3>
+        <p>Covers formal introductions, professional greetings, small talk, idioms, and interview preparation.</p>
+      </button>
+
+      <button class="mode-btn" onclick="startChapter(2)">
+        <span class="badge">QUESTIONS 51 – 100</span>
+        <h3>Chapter 2: Formal Communication &amp; Presentation Skills</h3>
+        <p>Covers formal writing, correspondence, executive summaries, public speaking, and presentation rules.</p>
+      </button>
+
+      <button class="mode-btn" onclick="startChapter(3)">
+        <span class="badge">QUESTIONS 101 – 150</span>
+        <h3>Chapter 3: Vocabulary Building &amp; Active Listening</h3>
+        <p>Covers synonyms, antonyms, idioms, homophones, prefixes/suffixes, and active listening dynamics.</p>
+      </button>
+    </div>
+  </div>
+
+  <!-- EXAM VIEW -->
+  <div id="exam-view" class="hidden">
+    <div class="top-bar">
+      <button class="btn btn-outline" onclick="goHome()">&larr; Exit</button>
+      <span class="exam-title" id="current-exam-title">Exam</span>
+      <div class="top-right-group">
+        <button id="shuffle-box-btn" class="btn-shuffle-box hidden" onclick="reshuffleCurrentExam()" title="Shuffle questions again">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+          <span>Shuffle Qns</span>
+        </button>
+        <span class="progress-pill" id="answered-counter">Answered: 0 / 50</span>
+      </div>
+    </div>
+
+    <div id="questions-container"></div>
+
+    <div style="text-align:center; margin-top:24px;">
+      <button id="submit-btn" class="btn" style="width:100%; max-width:340px; font-size:1.08rem; padding:15px;" onclick="submitExam()">Submit Exam</button>
+    </div>
+
+    <div id="result-box" class="result-box hidden"></div>
+  </div>
+
+</div>
+
+<script>
+const questionBank = [
+  { id: 1, q: "Which of the following is the most appropriate greeting in a formal business meeting?", opts: ["Hey, what's up?", "Good morning, it's a pleasure to meet you", "Hi there, how are things?", "Yo, what's happening?"], ans: 1 },
+  { id: 2, q: "When introducing yourself for the first time at a professional event, what should you include?", opts: ["Your full name, designation, and company", "Only your first name", "Your personal social media handles", "Your salary and benefits"], ans: 0 },
+  { id: 3, q: "Which of the following is an example of informal greetings?", opts: ["How do you do?", "Pleased to meet you", "Hey, how's it going?", "May I have the pleasure of your acquaintance?"], ans: 2 },
+  { id: 4, q: "In formal communication, how should you address someone you don't know?", opts: ["Using their first name immediately", "Using their title and last name (Mr., Mrs., Ms., Dr.)", "Asking them their nickname", "Using a casual tone"], ans: 1 },
+  { id: 5, q: "What is the proper handshake etiquette in a formal business setting?", opts: ["A firm grip lasting 3-5 seconds with good eye contact", "A very tight squeeze to show dominance", "A limp, quick handshake", "No handshake, only a bow"], ans: 0 },
+  { id: 6, q: "Which statement is an appropriate self-introduction in a professional context?", opts: ["I am the best employee you'll ever meet", "I am John Smith, a software engineer with 5 years of experience in web development", "I have no idea what I'm doing here", "I'm too shy to introduce myself properly"], ans: 1 },
+  { id: 7, q: "When greeting someone formally, which of the following is correct?", opts: ["Smile, maintain eye contact, and offer a firm handshake", "Look away and give a weak handshake", "Ignore them and walk past", "Shout their name loudly"], ans: 0 },
+  { id: 8, q: "What should you do after introducing yourself at a business function?", opts: ["Walk away immediately", "Engage in small talk and show genuine interest", "Check your phone", "Criticize others around you"], ans: 1 },
+  { id: 9, q: "Which of the following is NOT appropriate in a formal greeting?", opts: ["Maintaining professional posture", "Using slang and casual language", "Dressing appropriately", "Being punctual"], ans: 1 },
+  { id: 10, q: "\"Approach\" means:", opts: ["To avoid something", "To move towards something or a way of doing something", "To finish something", "To hide from someone"], ans: 1 },
+  { id: 11, q: "What is the correct format for introducing a guest speaker at a formal event?", opts: ["Just say \"Here's the speaker\"", "Mention their full name, credentials, achievements, and relevance to the topic", "Tell them to introduce themselves", "Skip the introduction altogether"], ans: 1 },
+  { id: 12, q: "Which opening line is most effective for starting a professional conversation?", opts: ["You look tired today", "I've heard great things about your work on...", "I'm really bored", "Can you do my work for me?"], ans: 1 },
+  { id: 13, q: "When meeting a client for the first time, your introduction should:", opts: ["Be vague and mysterious", "Include your role, experience, and how you can add value", "Focus on your personal life only", "Be as long as possible"], ans: 1 },
+  { id: 14, q: "\"Spill the beans\" means:", opts: ["Waste food", "Tell a secret", "Do something wrong", "Start cooking"], ans: 1 },
+  { id: 15, q: "Which is an appropriate business introduction in writing?", opts: ["\"Yo! Check me out\"", "\"Dear Sir/Madam, I am writing to introduce myself as...\"", "\"Whatever, here I am\"", "\"I don't care if you know me\""], ans: 1 },
+  { id: 16, q: "\"Convenient\" means:", opts: ["Difficult to manage", "Easy to use or suitable", "Very expensive", "Slow and boring"], ans: 1 },
+  { id: 17, q: "Which idiom means \"very easy\"?", opts: ["Break the ice", "Under the weather", "Piece of cake", "Bite the bullet"], ans: 2 },
+  { id: 18, q: "How should you express disagreement in a professional small talk?", opts: ["Rudely and aggressively", "Politely and respectfully, acknowledging different viewpoints", "By ignoring the person", "By changing the subject suddenly"], ans: 1 },
+  { id: 19, q: "Which statement effectively expresses frustration in a professional manner?", opts: ["I'm so mad, you're absolutely useless!", "I feel frustrated about this situation and would like to discuss it constructively", "Whatever, I don't care", "You always mess things up"], ans: 1 },
+  { id: 20, q: "What is an appropriate response to \"How are you?\" in a formal setting?", opts: ["I'm tired and want to go home", "I'm doing well, thank you for asking. How about you?", "That's none of your business", "I don't want to talk"], ans: 1 },
+  { id: 21, q: "\"Burn the midnight oil\" means:", opts: ["Sleep early", "Work late into the night", "Waste time", "Start a new hobby"], ans: 1 },
+  { id: 22, q: "When expressing sadness in a professional context, you should:", opts: ["Cry loudly and make a scene", "Say nothing and keep emotions hidden entirely", "Calmly explain that you're feeling down and might need support", "Blame others for your sadness"], ans: 2 },
+  { id: 23, q: "Which response shows empathy when someone expresses concern?", opts: ["I don't care about your feelings", "That's not my problem", "I appreciate your concern. That means a lot to me", "Stop bothering me"], ans: 2 },
+  { id: 24, q: "Which sentence uses \"maintain\" correctly?", opts: ["I maintain my lunch every day.", "I maintain discipline in the lab.", "I maintain the rain outside.", "I maintain to sleep."], ans: 1 },
+  { id: 25, q: "What is the best way to show enthusiasm when someone shares good news?", opts: ["Ignore them completely", "Show genuine interest and congratulate them", "One-word responses like \"ok\"", "Tell them bad news"], ans: 1 },
+  { id: 26, q: "Which expression is appropriate for admitting you don't understand something?", opts: ["You're not making any sense", "Could you please explain that again? I want to make sure I understand correctly", "That's stupid", "Whatever, I give up"], ans: 1 },
+  { id: 27, q: "When expressing confidence in a professional setting, which statement is appropriate?", opts: ["I'm the smartest person here", "I have experience with this and am confident I can handle it", "I have no idea what I'm doing", "Everyone else is incompetent"], ans: 1 },
+  { id: 28, q: "What should you avoid when expressing opinions in small talk?", opts: ["Being genuine", "Listening to others", "Making offensive or discriminatory statements", "Showing respect for different viewpoints"], ans: 2 },
+  { id: 29, q: "Which tone is most appropriate for expressing disagreement politely?", opts: ["Aggressive and confrontational", "Calm, respectful, and open to dialogue", "Sarcastic and mocking", "Dismissive and rude"], ans: 1 },
+  { id: 30, q: "How can you show interest in what someone is saying during small talk?", opts: ["Interrupt them constantly", "Use active listening techniques like nodding and asking follow-up questions", "Look at your phone the entire time", "Give one-word answers"], ans: 1 },
+  { id: 31, q: "What should you do 15 minutes before a job interview?", opts: ["Arrive at the venue and compose yourself", "Do last-minute cramming", "Have a heavy meal", "Turn off your phone and play music"], ans: 0 },
+  { id: 32, q: "Which of the following is the correct dress code for a formal job interview?", opts: ["Casual wear like jeans and t-shirt", "Professional formal attire (business suit, neat appearance)", "Trendy and flashy clothing", "Sportswear or gym clothes"], ans: 1 },
+  { id: 33, q: "What should be your first action when entering the interview room?", opts: ["Sit down immediately", "Shake the interviewer's hand firmly, make eye contact, and smile", "Start talking before being asked", "Check your phone"], ans: 1 },
+  { id: 34, q: "How should you respond to the question \"Tell me about yourself\"?", opts: ["Talk about your entire life history for 20 minutes", "Say you don't know what to say", "Provide a concise summary of your background, relevant skills, and experience", "Make up false information"], ans: 2 },
+  { id: 35, q: "What is the best way to handle a difficult interview question?", opts: ["Get angry and walk out", "Say \"I don't know\" without any explanation", "Take a moment to think, then answer honestly and thoughtfully", "Make something up on the spot"], ans: 2 },
+  { id: 36, q: "Which of the following demonstrates poor interview etiquette?", opts: ["Maintaining good posture and eye contact", "Arriving 10 minutes early", "Interrupting the interviewer or being rude", "Speaking clearly and confidently"], ans: 2 },
+  { id: 37, q: "What should you do if you don't understand an interview question?", opts: ["Stay silent and look confused", "Politely ask the interviewer to repeat or clarify the question", "Give an unrelated answer", "Say something random"], ans: 1 },
+  { id: 38, q: "How should you respond at the end of an interview when asked if you have any questions?", opts: ["Say \"No, I have nothing to ask\"", "Ask prepared questions about the role, company, or work environment", "Ask about salary before anything else", "Question why they would want to hire you"], ans: 1 },
+  { id: 39, q: "What should you avoid doing during an interview?", opts: ["Maintaining eye contact", "Speaking clearly", "Fidgeting, playing with your phone, or showing nervousness", "Being enthusiastic about the role"], ans: 2 },
+  { id: 40, q: "How should you follow up after an interview?", opts: ["Never contact them again", "Call them every day", "Send a thank-you email within 24 hours", "Wait a month before following up"], ans: 2 },
+  { id: 41, q: "What is appropriate body language during an interview?", opts: ["Slouching in your chair", "Crossing your arms defensively", "Sitting upright, leaning slightly forward, showing engagement", "Lying back in the chair"], ans: 2 },
+  { id: 42, q: "When answering behavioral questions, which approach is best?", opts: ["Give vague, general answers", "Use the STAR method: Situation, Task, Action, Result", "Tell fictional stories", "Avoid giving specific examples"], ans: 1 },
+  { id: 43, q: "What should you do if you make a mistake during the interview?", opts: ["Panic and leave the room", "Acknowledge it calmly, correct it, and move on", "Pretend it didn't happen", "Blame others for the mistake"], ans: 1 },
+  { id: 44, q: "Which of the following is appropriate to discuss in an interview?", opts: ["Your salary expectations when asked appropriately", "Gossip about previous employers", "Personal drama and family issues", "Your dislike for specific groups of people"], ans: 0 },
+  { id: 45, q: "How should you respond to questions about your weaknesses?", opts: ["Say you have no weaknesses", "Describe real weaknesses and show how you're working to improve them", "Turn it into a complaint about others", "List off-topic information"], ans: 1 },
+  { id: 46, q: "What role does active listening play in an interview?", opts: ["It's not important; just wait for your turn to speak", "It helps you understand questions better and answer them thoughtfully", "It shows you're not interested", "It wastes time"], ans: 1 },
+  { id: 47, q: "Before an interview, what should you research about the company?", opts: ["Nothing; just show up", "The company's mission, recent news, and the role description", "Only the salary they're offering", "Negative reviews only"], ans: 1 },
+  { id: 48, q: "Which of the following shows enthusiasm during an interview?", opts: ["Being bored and disengaged", "Smiling, nodding, and showing genuine interest in the role", "Being overly loud and aggressive", "Criticizing the company"], ans: 1 },
+  { id: 49, q: "How should you handle stress during an interview?", opts: ["Show visible panic and anxiety", "Take deep breaths, speak slowly, and remain composed", "Rush through your answers", "Ask to leave early"], ans: 1 },
+  { id: 50, q: "What is the importance of punctuality in interview etiquette?", opts: ["It shows respect for the interviewer's time and demonstrates professionalism and reliability", "It's not important; arrive whenever you want", "You should arrive as late as possible", "Punctuality has no effect on the interview outcome"], ans: 0 },
+  { id: 51, q: "What is the primary characteristic of formal speaking?", opts: ["Using slang and casual language", "Maintaining a professional tone, proper grammar, and structured content", "Speaking as fast as possible", "Ignoring your audience"], ans: 1 },
+  { id: 52, q: "Which of the following is an example of formal language?", opts: ["Yo, what's good?", "I would like to inquire about the status of the project", "Hey dude, what's up?", "Ain't nothing gonna stop me"], ans: 1 },
+  { id: 53, q: "In formal writing, which tense is most commonly used?", opts: ["Present tense exclusively", "Past tense exclusively", "A mix of tenses as appropriate to the context", "Future tense only"], ans: 2 },
+  { id: 54, q: "What is the correct format for formal business correspondence?", opts: ["Just text it out randomly", "Proper salutation, organized paragraphs, professional closing", "All caps and multiple exclamation marks", "Abbreviations and emojis"], ans: 1 },
+  { id: 55, q: "Which of the following is NOT appropriate in formal writing?", opts: ["Clear structure and organized thoughts", "Contractions like \"don't\" or \"won't\"", "Proper citation of sources", "Professional vocabulary"], ans: 1 },
+  { id: 56, q: "What should be the main focus of a formal presentation opening?", opts: ["Telling jokes to make people laugh", "Stating the purpose clearly and engaging the audience", "Reading your slides word-for-word", "Apologizing for not being prepared"], ans: 1 },
+  { id: 57, q: "How should you handle nervousness during formal public speaking?", opts: ["Let it control you and speak in a shaky voice", "Practice beforehand, take deep breaths, and focus on your message", "Cancel the presentation", "Speak too quickly to get through it"], ans: 1 },
+  { id: 58, q: "What is the proper structure for a formal letter?", opts: ["No structure; write randomly", "Header with date, proper salutation, body paragraphs, closing, and signature", "Only a greeting and goodbye", "All one long paragraph"], ans: 1 },
+  { id: 59, q: "In formal communication, how should you refer to yourself?", opts: ["\"I\" is never used in formal writing", "\"I\" can be used appropriately, but should not be overused", "Use \"I\" in every sentence", "Refer to yourself in third person"], ans: 1 },
+  { id: 60, q: "Which of the following demonstrates clarity in formal writing?", opts: ["Using complex sentences with multiple clauses", "Using overly technical jargon", "Clear, concise sentences with straightforward meaning", "Vague language and unclear references"], ans: 2 },
+  { id: 61, q: "What is the purpose of an executive summary?", opts: ["To confuse the reader", "To provide a brief overview of the key points of a longer document", "To make the document longer", "To replace the main document"], ans: 1 },
+  { id: 62, q: "In formal speaking, how important is voice modulation?", opts: ["Not important; speak in a monotone", "Very important; it conveys emotion and maintains audience engagement", "Only important for singers", "It distracts the audience"], ans: 1 },
+  { id: 63, q: "Which of the following is a sign of professional formal communication?", opts: ["Informal tone and casual references", "Respect for the reader, clear purpose, and appropriate vocabulary", "Using abbreviations and text-speak", "Making jokes at others' expense"], ans: 1 },
+  { id: 64, q: "How should you organize a formal report?", opts: ["Randomly place information", "Use sections like introduction, methods, findings, conclusions with clear headings", "Make it as confusing as possible", "Include only what you remember"], ans: 1 },
+  { id: 65, q: "In formal presentations, what should you do with your hands?", opts: ["Keep them in your pockets the entire time", "Gesture naturally to emphasize key points", "Wave them around wildly", "Hide them behind your back"], ans: 1 },
+  { id: 66, q: "Which statement is appropriate for formal professional email?", opts: ["\"U need 2 check ur files ASAP!!!\"", "\"I would appreciate it if you could review the attached files at your earliest convenience\"", "\"Hey bro, check this out\"", "\"Whatever, just look at the files\""], ans: 1 },
+  { id: 67, q: "What does \"the ball is in your court\" mean?", opts: ["You must start a fight", "Someone is playing a game", "It is your turn to take action", "You lost an opportunity"], ans: 2 },
+  { id: 68, q: "How should you conclude a formal speech?", opts: ["Just stop talking suddenly", "Summarize key points and thank the audience", "Say \"I'm done\"", "Walk off without a word"], ans: 1 },
+  { id: 69, q: "In formal communication, what is the appropriate level of detail?", opts: ["Include every single detail no matter how irrelevant", "Provide only the most relevant and necessary information", "Include no details at all", "Make details as vague as possible"], ans: 1 },
+  { id: 70, q: "Which of the following is a formal transition phrase?", opts: ["Anyway...", "So like...", "Furthermore...", "Ya know..."], ans: 2 },
+  { id: 71, q: "How should you address your audience in a formal presentation?", opts: ["Don't acknowledge them", "Be condescending", "With respect and engagement, using \"you\" and \"we\"", "In a disrespectful tone"], ans: 2 },
+  { id: 72, q: "What is the significance of proper punctuation in formal writing?", opts: ["It's not important", "It helps clarify meaning and demonstrates professionalism", "It makes writing less readable", "Punctuation is optional"], ans: 1 },
+  { id: 73, q: "In formal writing, how should you handle disagreement?", opts: ["Attack the other person personally", "Present your perspective politely with supporting evidence", "Refuse to engage", "Use sarcasm and mockery"], ans: 1 },
+  { id: 74, q: "What should you include in a formal agenda?", opts: ["Nothing specific", "Topics, time allocations, and presenter names", "Only vague descriptions", "Random items with no connection"], ans: 1 },
+  { id: 75, q: "\"Once in a blue moon\" refers to something that happens:", opts: ["Every day", "Very rarely", "Every night", "All the time"], ans: 1 },
+  { id: 76, q: "What is the primary goal of public speaking?", opts: ["To make yourself feel important", "To effectively communicate a message to an audience", "To show off your knowledge", "To waste people's time"], ans: 1 },
+  { id: 77, q: "How should you begin a presentation to capture audience attention?", opts: ["Start with a joke or relevant anecdote", "Apologize for not being well prepared", "Immediately read your slides", "Ask if anyone wants to leave"], ans: 0 },
+  { id: 78, q: "What is the rule of three in presentations?", opts: ["Tell three jokes", "Use three colors in your slides", "Present three main points that are memorable", "Speak for three minutes"], ans: 2 },
+  { id: 79, q: "How should you handle questions from the audience?", opts: ["Ignore them completely", "Get defensive and rude", "Listen carefully and answer thoughtfully", "Make up answers if you don't know"], ans: 2 },
+  { id: 80, q: "What makes a presentation slide effective?", opts: ["Lots of text and busy design", "Minimal text, clear visuals, and readable fonts", "No visuals at all", "Constant animations and distracting effects"], ans: 1 },
+  { id: 81, q: "How should you stand when presenting?", opts: ["Slouch and lean on the podium", "Stand upright, face the audience, and use natural gestures", "Pace back and forth nervously", "Sit down while presenting"], ans: 1 },
+  { id: 82, q: "What is the significance of eye contact in public speaking?", opts: ["It makes people uncomfortable", "It shows confidence, builds connection, and shows engagement with the audience", "Eye contact is irrelevant", "You should avoid looking at people"], ans: 1 },
+  { id: 83, q: "How should you pace your presentation?", opts: ["Talk as fast as possible", "Speak extremely slowly", "Vary your pace, pause for emphasis, and allow time for audience absorption", "Speak at an erratic, unpredictable pace"], ans: 2 },
+  { id: 84, q: "What should you do if you forget something during your presentation?", opts: ["Panic visibly and apologize repeatedly", "Move forward confidently; you can address it later if needed", "Get angry at your notes", "Stop the presentation"], ans: 1 },
+  { id: 85, q: "How can you make your presentation interactive?", opts: ["Read everything verbatim", "Ask questions, encourage participation, and use activities", "Avoid all audience engagement", "Talk over the audience"], ans: 1 },
+  { id: 86, q: "What is the importance of knowing your audience?", opts: ["Audience information is irrelevant", "You can tailor your content, language, and examples appropriately", "Everyone is the same audience", "Audience knowledge is a waste of time"], ans: 1 },
+  { id: 87, q: "How should you conclude your presentation?", opts: ["Just stop talking mid-sentence", "Say \"I'm done, bye\"", "Summarize key points, answer remaining questions, and thank the audience", "Rush off stage"], ans: 2 },
+  { id: 88, q: "What role does storytelling play in presentations?", opts: ["Stories are irrelevant to presentations", "Stories make presentations boring", "Well-told stories engage emotions and make content memorable", "Stories should be avoided at all costs"], ans: 2 },
+  { id: 89, q: "How should you handle technical difficulties during a presentation?", opts: ["Panic and give up", "Have a backup plan and continue calmly", "Blame technology and give up", "Get angry at the equipment"], ans: 1 },
+  { id: 90, q: "What is the recommended time for practicing a presentation?", opts: ["No practice needed", "Practice multiple times to refine delivery and timing", "Practice once the night before", "Practice while presenting to the audience"], ans: 1 },
+  { id: 91, q: "How should you use visual aids effectively?", opts: ["Display crowded, complicated graphics", "Use visuals that support your message without distracting", "Include no visuals at all", "Make visuals the main focus instead of your message"], ans: 1 },
+  { id: 92, q: "What is the 10-20-30 rule for presentations?", opts: ["Use 10 slides, speak for 20 minutes, use 30-point font", "Have 10 topics, 20 speakers, 30 questions", "Speak for 10 seconds, 20 times, with 30 pauses", "No such rule exists"], ans: 0 },
+  { id: 93, q: "\"Once in a blue moon\" means:", opts: ["Happens every day", "Happens rarely", "Happens quickly", "Happens suddenly"], ans: 1 },
+  { id: 94, q: "What should you wear when giving a professional presentation?", opts: ["Whatever is comfortable, even if inappropriate", "Attire that is professional and appropriate for the context", "Bright, attention-grabbing clothing", "The same thing you wear casually at home"], ans: 1 },
+  { id: 95, q: "How can you manage presentation anxiety?", opts: ["Give in to the anxiety and perform poorly", "Practice extensively, arrive early, and use breathing techniques", "There's nothing you can do about anxiety", "Avoid the presentation entirely"], ans: 1 },
+  { id: 96, q: "What is the proper way to handle a difficult or hostile audience member?", opts: ["Respond aggressively", "Remain calm, respectful, and professional", "Ignore them and continue", "Ask them to leave rudely"], ans: 1 },
+  { id: 97, q: "How should you transition between topics in a presentation?", opts: ["Abruptly jump to the next topic", "Use transitional phrases and signals to guide the audience", "Don't indicate transitions at all", "Spend five minutes on each transition"], ans: 1 },
+  { id: 98, q: "What is the appropriate length for a presentation?", opts: ["As long as possible, even if tedious", "Depends on the context, but typically 15-60 minutes", "Always under 5 minutes", "There's no appropriate length"], ans: 1 },
+  { id: 99, q: "How should you engage visual learners in your presentation?", opts: ["Use only verbal information", "Use high-quality visuals, diagrams, and demonstrations", "Avoid any visual elements", "Use only text on slides"], ans: 1 },
+  { id: 100, q: "What is the importance of audience feedback in presentations?", opts: ["Feedback is useless", "Feedback helps you improve and refine future presentations", "All feedback should be ignored", "Feedback makes presenters feel bad"], ans: 1 },
+  { id: 101, q: "Which of the following techniques is most effective for building vocabulary?", opts: ["Learning words in isolation without context", "Reading widely and using new words in sentences", "Memorizing dictionary definitions", "Ignoring unfamiliar words"], ans: 1 },
+  { id: 102, q: "What is the benefit of using synonyms in communication?", opts: ["It confuses the audience", "It adds variety and prevents repetition in speech", "Synonyms should be avoided", "They have no benefit"], ans: 1 },
+  { id: 103, q: "Which word is a synonym for \"rapid\"?", opts: ["Slow", "Quick", "Delayed", "Stationary"], ans: 1 },
+  { id: 104, q: "How does context help in understanding unfamiliar vocabulary?", opts: ["It doesn't help at all", "Surrounding words and sentences provide clues to meaning", "Context makes words more confusing", "You must always use a dictionary"], ans: 1 },
+  { id: 105, q: "Which of the following is an antonym for \"begin\"?", opts: ["Start", "Commence", "End", "Continue"], ans: 2 },
+  { id: 106, q: "What is a colloquialism?", opts: ["Formal, academic language", "Slang or informal words used in casual conversation", "Technical jargon", "Dead languages"], ans: 1 },
+  { id: 107, q: "Which phrase is an example of an idiom?", opts: ["The cat is on the table", "It's raining cats and dogs", "The weather is changing", "I am walking to school"], ans: 1 },
+  { id: 108, q: "What does the idiom \"break the ice\" mean?", opts: ["Physically break frozen water", "Start a conversation to ease tension or formality", "Make people sad", "Stop talking to others"], ans: 1 },
+  { id: 109, q: "How can word games improve vocabulary?", opts: ["They don't help at all", "They make learning enjoyable and reinforce new words", "Games distract from learning", "Vocabulary can only be learned through textbooks"], ans: 1 },
+  { id: 110, q: "What is a homophone?", opts: ["A word with multiple meanings", "Two words that sound the same but have different meanings", "A word that means the opposite", "A word from another language"], ans: 1 },
+  { id: 111, q: "Which pair are homophones?", opts: ["Cat and dog", "Hear and here", "Happy and sad", "Run and walk"], ans: 1 },
+  { id: 112, q: "What is the difference between \"affect\" and \"effect\"?", opts: ["They mean the same thing", "\"Affect\" is usually a verb (to influence), \"effect\" is usually a noun (a result)", "\"Effect\" is always used in formal writing", "There's no difference"], ans: 1 },
+  { id: 113, q: "How does reading aloud help vocabulary development?", opts: ["It doesn't help", "It helps with pronunciation, retention, and fluency", "Reading aloud slows down learning", "Silent reading is always better"], ans: 1 },
+  { id: 114, q: "What is a phrasal verb?", opts: ["A single verb with a complicated name", "A verb combined with a preposition or adverb to create new meaning", "A verb in the phrase", "A French verb used in English"], ans: 1 },
+  { id: 115, q: "Which is an example of a phrasal verb?", opts: ["Run", "Jump", "Look after (meaning to care for)", "Walk"], ans: 2 },
+  { id: 116, q: "What is the best way to remember new vocabulary?", opts: ["Learn it once and expect to remember forever", "Repeat the word in various contexts and use it actively", "Only read new words", "Don't bother remembering vocabulary"], ans: 1 },
+  { id: 117, q: "How does word association help in learning vocabulary?", opts: ["It doesn't help", "Connecting new words to familiar concepts makes them easier to remember", "Association makes learning confusing", "Words should be learned in isolation"], ans: 1 },
+  { id: 118, q: "What is a prefix?", opts: ["A suffix at the end of a word", "A letter or group of letters added at the beginning of a word to change its meaning", "The main part of a word", "A word on its own"], ans: 1 },
+  { id: 119, q: "Which prefix means \"not\"?", opts: ["Re-", "Un-", "Pre-", "Over-"], ans: 1 },
+  { id: 120, q: "What is a suffix?", opts: ["A prefix at the beginning of a word", "A letter or group of letters added to the end of a word to change its meaning or part of speech", "The root word", "An unnecessary addition"], ans: 1 },
+  { id: 121, q: "Which suffix typically changes a verb into a noun?", opts: ["-tion", "-ly", "-ing (can function as a gerund/noun)", "-er"], ans: 0 },
+  { id: 122, q: "How does learning word roots help vocabulary?", opts: ["It doesn't help", "Understanding roots helps you understand multiple words with the same origin", "Roots are irrelevant", "You should only learn complete words"], ans: 1 },
+  { id: 123, q: "What is etymology?", opts: ["The study of insects", "The origin and history of words", "A type of disease", "A poetry style"], ans: 1 },
+  { id: 124, q: "Which activity best reinforces new vocabulary?", opts: ["Memorizing a list once", "Writing sentences, speaking, and using words in real contexts", "Avoiding using new words", "Only reading new words"], ans: 1 },
+  { id: 125, q: "What is the benefit of learning words in themed groups?", opts: ["No benefit", "It helps organize knowledge and understand relationships between words", "Themed learning is confusing", "Words should never be grouped"], ans: 1 },
+  { id: 126, q: "How does regular exposure to vocabulary improve fluency?", opts: ["Exposure doesn't help", "Repeated encounters with words in context build recognition and usage skills", "More exposure makes learning harder", "Fluency can only be learned in formal classes"], ans: 1 },
+  { id: 127, q: "What is a commonly mispronounced word in English?", opts: ["There is no such thing", "Words like \"worcestershire\", \"island\", or \"queue\"", "All English words are pronounced the same way", "No English words are difficult to pronounce"], ans: 1 },
+  { id: 128, q: "How can you improve your vocabulary in everyday life?", opts: ["Don't engage with language outside of class", "Read books, listen to podcasts, watch videos, and engage in conversations", "Avoid new words", "Only study during designated learning times"], ans: 1 },
+  { id: 129, q: "What is the difference between active and passive vocabulary?", opts: ["There's no difference", "Active vocabulary: words you use in speaking/writing; Passive: words you understand but don't use", "Passive vocabulary is more important", "Both are learned the same way"], ans: 1 },
+  { id: 130, q: "Which strategy is most effective for converting passive vocabulary to active?", opts: ["Ignore passive vocabulary", "Practice using passive words in speaking and writing", "Only use words you already know", "Passive vocabulary should never become active"], ans: 1 },
+  { id: 131, q: "What is active listening?", opts: ["Just hearing words without paying attention", "Fully concentrating on, understanding, and responding to the speaker", "Waiting for your turn to speak", "Thinking about what you'll say next while someone is talking"], ans: 1 },
+  { id: 132, q: "Which of the following is a sign of active listening?", opts: ["Looking at your phone while someone speaks", "Making eye contact and nodding to show understanding", "Interrupting frequently", "Thinking about unrelated topics"], ans: 1 },
+  { id: 133, q: "What should you do when you don't understand something a speaker says?", opts: ["Pretend you understood", "Ask for clarification politely", "Nod anyway", "Leave the conversation"], ans: 1 },
+  { id: 134, q: "How does body language affect listening?", opts: ["Body language has no effect", "Maintaining an open posture shows you're engaged and listening", "Only words matter, not body language", "Closed body language is good for listening"], ans: 1 },
+  { id: 135, q: "What is reflective listening?", opts: ["Looking in a mirror while listening", "Reflecting the speaker's words back to confirm understanding", "Avoiding engagement", "Only nodding without responding"], ans: 1 },
+  { id: 136, q: "Which phrase demonstrates reflective listening?", opts: ["\"That's boring\"", "\"So, what you're saying is...\"", "\"I don't care\"", "\"Whatever\""], ans: 1 },
+  { id: 137, q: "How can you show empathy while listening?", opts: ["Show no emotion", "Validate the speaker's feelings and show understanding", "Dismiss their concerns", "Focus only on facts"], ans: 1 },
+  { id: 138, q: "What is a barrier to effective listening?", opts: ["Maintaining focus", "Asking clarifying questions", "Internal distractions or judgment", "Showing genuine interest"], ans: 2 },
+  { id: 139, q: "How should you respond to someone sharing a personal problem?", opts: ["Immediately offer unsolicited advice", "Listen first, then offer support or advice if appropriate", "Change the subject", "Make the conversation about yourself"], ans: 1 },
+  { id: 140, q: "What does \"pause\" mean in the context of listening?", opts: ["Stop listening", "Allow silence for the speaker to think", "Interrupt the speaker", "Speed up the conversation"], ans: 1 },
+  { id: 141, q: "How does note-taking help listening?", opts: ["Taking notes distracts from listening", "It can help retain information if done without losing focus", "Notes are never helpful", "Listening should never be documented"], ans: 1 },
+  { id: 142, q: "What is the difference between hearing and listening?", opts: ["They're the same thing", "Hearing is passive; listening is active and involves understanding", "Listening is just hearing words", "Hearing is better than listening"], ans: 1 },
+  { id: 143, q: "Which behavior demonstrates poor listening?", opts: ["Maintaining eye contact", "Constantly checking your watch or phone", "Asking follow-up questions", "Nodding along"], ans: 1 },
+  { id: 144, q: "How can you minimize distractions while listening?", opts: ["There's no way to avoid distractions", "Find a quiet place, silence your phone, and focus", "Distractions don't affect listening", "Multitasking while listening is fine"], ans: 1 },
+  { id: 145, q: "What is the purpose of asking follow-up questions?", opts: ["To make the speaker feel bad", "To clarify understanding and show engagement", "Follow-up questions aren't necessary", "To dominate the conversation"], ans: 1 },
+  { id: 146, q: "How should you handle someone who speaks too fast?", opts: ["Just try to keep up", "Politely ask them to slow down or repeat important points", "Give up trying to understand", "Pretend you understood"], ans: 1 },
+  { id: 147, q: "What role does patience play in listening?", opts: ["Patience is irrelevant", "It allows time for understanding and shows respect", "Patient listening makes conversations shorter", "Impatience improves listening"], ans: 1 },
+  { id: 148, q: "How should you respond when you disagree with the speaker?", opts: ["Rudely interrupt with your opinion", "Listen fully first, then respectfully share your perspective", "Don't listen at all", "Show hostility"], ans: 1 },
+  { id: 149, q: "What is the impact of maintaining eye contact while listening?", opts: ["No impact", "It shows engagement and respect for the speaker", "Eye contact makes people uncomfortable", "Avoiding eye contact is best"], ans: 1 },
+  { id: 150, q: "How can tone of voice affect how listeners perceive your response?", opts: ["Tone has no effect", "Tone conveys emotion and can change the meaning of words", "All tones sound the same", "Tone is irrelevant to communication"], ans: 1 }
+];
+
+let activeQuestions = [];
+let userAnswers = {};
+let currentExamName = "";
+let isShuffledMode = false;
+let isSubmitted = false;
+
+function goHome() {
+  document.getElementById("home-view").classList.remove("hidden");
+  document.getElementById("chapter-view").classList.add("hidden");
+  document.getElementById("exam-view").classList.add("hidden");
+  renderHistory();
+  window.scrollTo(0, 0);
+}
+
+function showChapters() {
+  document.getElementById("home-view").classList.add("hidden");
+  document.getElementById("chapter-view").classList.remove("hidden");
+  document.getElementById("exam-view").classList.add("hidden");
+  window.scrollTo(0, 0);
+}
+
+function pickRandom50() {
+  let copy = [...questionBank];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, 50);
+}
+
+function startShuffledExam() {
+  isShuffledMode = true;
+  activeQuestions = pickRandom50();
+  currentExamName = "Shuffled Mock Exam (50 Qns)";
+  initExam();
+}
+
+function reshuffleCurrentExam() {
+  if (!isShuffledMode || isSubmitted) return;
+  activeQuestions = pickRandom50();
+  initExam();
+}
+
+function startChapter(chapNum) {
+  isShuffledMode = false;
+  const startIdx = (chapNum - 1) * 50;
+  activeQuestions = questionBank.slice(startIdx, startIdx + 50);
+  currentExamName = `Chapter ${chapNum} (Qns ${startIdx + 1} - ${startIdx + 50})`;
+  initExam();
+}
+
+function updateCounter() {
+  const answeredCount = Object.keys(userAnswers).length;
+  document.getElementById("answered-counter").innerText = `Answered: ${answeredCount} / ${activeQuestions.length}`;
+}
+
+function initExam() {
+  userAnswers = {};
+  isSubmitted = false;
+  document.getElementById("home-view").classList.add("hidden");
+  document.getElementById("chapter-view").classList.add("hidden");
+  document.getElementById("exam-view").classList.remove("hidden");
+  document.getElementById("current-exam-title").innerText = currentExamName;
+  document.getElementById("result-box").classList.add("hidden");
+  document.getElementById("submit-btn").disabled = false;
+  document.getElementById("submit-btn").innerText = "Submit Exam";
+
+  const shuffleBoxBtn = document.getElementById("shuffle-box-btn");
+  if (isShuffledMode) {
+    shuffleBoxBtn.classList.remove("hidden");
+  } else {
+    shuffleBoxBtn.classList.add("hidden");
+  }
+
+  updateCounter();
+
+  const container = document.getElementById("questions-container");
+  container.innerHTML = "";
+
+  activeQuestions.forEach((item, idx) => {
+    const qCard = document.createElement("div");
+    qCard.className = "q-card";
+    qCard.id = `q-card-${idx}`;
+
+    const headerRow = document.createElement("div");
+    headerRow.className = "q-header-row";
+
+    const qTitle = document.createElement("div");
+    qTitle.className = "q-text";
+    qTitle.innerText = `${idx + 1}. ${item.q}`;
+
+    const lockTag = document.createElement("span");
+    lockTag.className = "lock-tag hidden";
+    lockTag.id = `lock-tag-${idx}`;
+    lockTag.innerText = "🔒 Locked";
+
+    headerRow.appendChild(qTitle);
+    headerRow.appendChild(lockTag);
+    qCard.appendChild(headerRow);
+
+    const letters = ["A", "B", "C", "D"];
+    item.opts.forEach((optText, optIdx) => {
+      const label = document.createElement("label");
+      label.className = "opt-label";
+      label.id = `opt-${idx}-${optIdx}`;
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.name = `q-${idx}`;
+      checkbox.value = optIdx;
+      checkbox.onchange = function() {
+        handleOptionClick(idx, optIdx);
+      };
+
+      const span = document.createElement("span");
+      span.innerText = `${letters[optIdx]}) ${optText}`;
+
+      label.appendChild(checkbox);
+      label.appendChild(span);
+      qCard.appendChild(label);
+    });
+
+    container.appendChild(qCard);
+  });
+
+  window.scrollTo(0, 0);
+}
+
+function handleOptionClick(qIndex, optIndex) {
+  if (userAnswers[qIndex] !== undefined) {
+    return;
+  }
+
+  const item = activeQuestions[qIndex];
+  userAnswers[qIndex] = optIndex;
+  updateCounter();
+
+  const checkboxes = document.querySelectorAll(`input[name="q-${qIndex}"]`);
+  checkboxes.forEach((cb, i) => {
+    cb.disabled = true;
+    cb.checked = (i === optIndex);
+    const lbl = document.getElementById(`opt-${qIndex}-${i}`);
+    lbl.classList.add("disabled-opt");
+  });
+
+  document.getElementById(`q-card-${qIndex}`).classList.add("locked");
+  document.getElementById(`lock-tag-${qIndex}`).classList.remove("hidden");
+
+  const selectedLabel = document.getElementById(`opt-${qIndex}-${optIndex}`);
+  const correctLabel = document.getElementById(`opt-${qIndex}-${item.ans}`);
+
+  if (optIndex === item.ans) {
+    selectedLabel.classList.add("opt-correct");
+  } else {
+    selectedLabel.classList.add("opt-wrong");
+    correctLabel.classList.add("opt-correct");
+  }
+}
+
+function submitExam() {
+  if (isSubmitted) return;
+  isSubmitted = true;
+
+  document.getElementById("shuffle-box-btn").classList.add("hidden");
+
+  let score = 0;
+  const total = activeQuestions.length;
+
+  activeQuestions.forEach((item, idx) => {
+    if (userAnswers[idx] === item.ans) {
+      score++;
+    }
+    const checkboxes = document.querySelectorAll(`input[name="q-${idx}"]`);
+    checkboxes.forEach((cb, i) => {
+      cb.disabled = true;
+      document.getElementById(`opt-${idx}-${i}`).classList.add("disabled-opt");
+    });
+  });
+
+  document.getElementById("submit-btn").disabled = true;
+  document.getElementById("submit-btn").innerText = "Exam Submitted";
+
+  let ratingText = "";
+  let ratingClass = "";
+
+  if (score > 45) {
+    ratingText = "Excellent";
+    ratingClass = "rate-excellent";
+  } else if (score >= 25) {
+    ratingText = "Improve more....";
+    ratingClass = "rate-improve";
+  } else {
+    ratingText = "Fail";
+    ratingClass = "rate-fail";
+  }
+
+  saveScore(currentExamName, score, total, ratingText);
+
+  const resultBox = document.getElementById("result-box");
+  resultBox.classList.remove("hidden");
+  resultBox.innerHTML = `
+    <div style="font-size:0.9rem; color:var(--primary-light); font-weight:800; letter-spacing:1px;">FINAL RESULT</div>
+    <div class="score-big">${score} / ${total}</div>
+    <div class="rating-msg ${ratingClass}">${ratingText}</div>
+    <p style="font-size:0.9rem; color:var(--text-muted); margin-top:8px;">Your mark and rating have been saved to your history.</p>
+    <div style="margin-top:16px;">
+      <button class="btn btn-outline" onclick="goHome()">Back to Home &amp; View History</button>
+    </div>
+  `;
+
+  resultBox.scrollIntoView({ behavior: "smooth" });
+}
+
+function saveScore(mode, score, total, rating) {
+  let history = JSON.parse(localStorage.getItem("engExamHistory") || "[]");
+  const now = new Date();
+  const dateStr = now.toLocaleDateString() + " " + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+  history.unshift({
+    date: dateStr,
+    mode: mode,
+    score: `${score}/${total}`,
+    rating: rating
+  });
+
+  localStorage.setItem("engExamHistory", JSON.stringify(history));
+}
+
+function renderHistory() {
+  const container = document.getElementById("history-container");
+  const history = JSON.parse(localStorage.getItem("engExamHistory") || "[]");
+
+  if (history.length === 0) {
+    container.innerHTML = `<p style="font-size:0.88rem; color:var(--text-muted); margin-top:10px;">No submissions saved yet. Complete an exam to record your marks.</p>`;
+    return;
+  }
+
+  let html = `
+    <div style="overflow-x:auto;">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Date &amp; Time</th>
+            <th>Mode / Chapter</th>
+            <th>Mark</th>
+            <th>Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+  `;
+
+  history.forEach(row => {
+    let color = "#0f172a";
+    if (row.rating === "Excellent") color = "#15803d";
+    else if (row.rating === "Improve more....") color = "#b45309";
+    else color = "#b91c1c";
+
+    html += `
+      <tr>
+        <td>${row.date}</td>
+        <td>${row.mode}</td>
+        <td><strong>${row.score}</strong></td>
+        <td style="color:${color}; font-weight:800;">${row.rating}</td>
+      </tr>
+    `;
+  });
+
+  html += `</tbody></table></div>`;
+  container.innerHTML = html;
+}
+
+function clearHistory() {
+  localStorage.removeItem("engExamHistory");
+  renderHistory();
+}
+
+renderHistory();
+</script>
+</body>
+</html>
